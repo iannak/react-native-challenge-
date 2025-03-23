@@ -8,9 +8,10 @@ type Props = {
   value: string;
   onChangeText: (text: string) => void;
   autoCapitalize?: TextInputProps["autoCapitalize"];
+  secureTextEntry?: boolean;
 };
 
-export function Input({ icon, placeholder, value, onChangeText, autoCapitalize = "none" }: Props) {
+export function Input({ icon, placeholder, value, onChangeText, autoCapitalize = "none",  secureTextEntry = false }: Props) {
   return (
     <View style={styles.group}>
       <View style={styles.icon}>
@@ -20,6 +21,7 @@ export function Input({ icon, placeholder, value, onChangeText, autoCapitalize =
       <TextInput
         style={styles.control}
         placeholder={placeholder}
+        secureTextEntry={secureTextEntry}
         value={value}
         onChangeText={(text) => onChangeText(text.toLowerCase())}
         autoCapitalize={autoCapitalize}

@@ -9,18 +9,24 @@ export default function LoginScreen({ navigation }: any) {
   const [username, setUsername] = useState('');
 
   const handleUsernameSubmit = async () => {
+    if (!username.trim()) {
+      Alert.alert("Erro", "O campo de username não pode estar vazio.");
+      return;
+    }
+
     try {
       const response = await loginUserNameApi(username);
 
       if (response.status === 201) {
-        navigation.navigate('Password', { username });
+        navigation.navigate("Password", { username });
       } else {
-        Alert.alert('Login failed', 'Invalid username');
+        Alert.alert("Login failed", "Invalid username");
       }
     } catch (error: any) {
-      Alert.alert('Error', error.message);
+      Alert.alert("Error", error.message);
     }
   };
+
 
   return (
     <View style={styles.container}>

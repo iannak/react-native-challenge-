@@ -18,7 +18,7 @@ export default function PasswordScreen({ navigation }: any) {
       const response = await loginUserNameApi(password);
 
       if (response.status === 201) {
-        navigation.navigate('Balance', { password });
+        navigation.navigate('Wallet', { password });
       } else {
         Alert.alert('Login failed', 'Invalid password');
       }
