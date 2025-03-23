@@ -1,17 +1,18 @@
-import styled from "styled-components/native";
+import { StyleSheet } from "react-native";
 
-export const Container = styled.View`
-  flex: 1;
-  justify-content: center;
-  align-items: center;
-  padding: 16px;
-  background-color: white;
-`;
-
-export const Title = styled.Text`
-  font-size: 24px;
-  font-weight: bold;
-  margin-bottom: 24px;
-  color:  #28a745;
-`;
-
+export const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 16,
+    backgroundColor: "white",
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+    marginBottom: 24,
+    color:  "#28a745",
+  },
+  
+})

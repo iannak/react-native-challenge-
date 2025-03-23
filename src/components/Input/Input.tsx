@@ -1,17 +1,29 @@
-import React from 'react';
-import { TextInputProps } from 'react-native';
-import Icon from 'react-native-vector-icons/FontAwesome';
-import { StyledInput, StyledInputWrapper } from './styles';
+import { TextInput, TextInputProps, View } from "react-native";
+import { Feather } from "@expo/vector-icons";
+import { styles } from "./styles";
 
-interface InputProps extends TextInputProps {
-  iconName?: string;
+type Props = {
+  icon: keyof typeof Feather.glyphMap;
+  placeholder: string;
+  value: string;
+  onChangeText: (text: string) => void;
+  autoCapitalize?: TextInputProps["autoCapitalize"];
+};
+
+export function Input({ icon, placeholder, value, onChangeText, autoCapitalize = "none" }: Props) {
+  return (
+    <View style={styles.group}>
+      <View style={styles.icon}>
+        <Feather name={icon} size={24} color="#ccc" />
+      </View>
+
+      <TextInput
+        style={styles.control}
+        placeholder={placeholder}
+        value={value}
+        onChangeText={(text) => onChangeText(text.toLowerCase())}
+        autoCapitalize={autoCapitalize}
+      />
+    </View>
+  );
 }
-
-const Input: React.FC<InputProps> = ({ iconName, ...props }) => (
-  <StyledInputWrapper>
-    {iconName && <Icon name={iconName} size={20} color="#ccc" />}
-    <StyledInput {...props} />
-  </StyledInputWrapper>
-);
-
-export default Input;

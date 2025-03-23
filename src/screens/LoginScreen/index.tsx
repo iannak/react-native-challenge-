@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Container, Title } from "./styles";
-import Button from "../../components/Button/Button";
-import Input from "../../components/Input/Input";
-import { Alert } from "react-native";
+import { Alert, Text, View } from "react-native";
 import { loginUserNameApi } from "../../services/apiService";
+import { Input } from "../../components/Input/Input";
+import { styles } from "./styles";
+import { Button } from "../../components/Button/Button";
 
 export default function LoginScreen({ navigation }: any) {
   const [username, setUsername] = useState('');
@@ -11,7 +11,7 @@ export default function LoginScreen({ navigation }: any) {
   const handleUsernameSubmit = async () => {
     try {
       const response = await loginUserNameApi(username);
-  
+
       if (response.status === 201) {
         navigation.navigate('Password', { username });
       } else {
@@ -23,16 +23,16 @@ export default function LoginScreen({ navigation }: any) {
   };
 
   return (
-    <Container>
-      <Title>Entre com seu username</Title>
+    <View style={styles.container}>
+      <Text style={styles.title}>Entre com seu username</Text>
       <Input
-        iconName="user"
+        icon="user"
         placeholder="Username"
         value={username}
-        onChangeText={setUsername}
+        onChangeText={(text: string) => setUsername(text)}
         autoCapitalize="none"
       />
-      <Button title="Confirmar" onPress={handleUsernameSubmit} />
-    </Container>
+      <Button title="Confirmar" onPress={handleUsernameSubmit} color="white" />
+    </View>
   );
 }

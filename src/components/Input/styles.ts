@@ -1,17 +1,25 @@
-import styled from 'styled-components/native';
+import { StyleSheet } from "react-native";
 
-export const StyledInputWrapper = styled.View`
-  flex-direction: row;
-  align-items: center;
-  width: 100%;
-  padding: 12px;
-  border-bottom-width: 2px;
-  border-bottom-color: #ccc;
-  margin-bottom: 10px;
-`;
-
-export const StyledInput = styled.TextInput`
-  flex: 1;
-  font-size: 16px;
-  padding-left: 8px;
-`;
+export const styles = StyleSheet.create({
+  container: {
+    width: "100%",
+  },
+  group: {
+    width: "100%",
+    height: 56,
+    backgroundColor: "#fff",
+    flexDirection: "row",
+    alignItems: "center",
+    overflow: "hidden"
+  },
+  icon: {
+    height: 56,
+    width: 56,
+    justifyContent: "center",
+    alignItems: "center",
+    overflow: "hidden",
+  },
+  control: {
+    flex: 1
+  }
+})

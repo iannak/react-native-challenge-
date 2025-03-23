@@ -1,16 +1,17 @@
-import React from 'react';
-import { TouchableOpacityProps } from 'react-native';
-import { ButtonText, StyledButton } from './styles';
+import React from "react";
+import { Text, View, TouchableOpacity } from "react-native";
+import { styles } from "./styles";
 
-interface ButtonProps extends TouchableOpacityProps {
+type ButtonProps = {
   title: string;
   color?: string;
+  onPress: () => void;
+};
+
+export function Button({ title, color, onPress }: ButtonProps) {
+  return (
+    <TouchableOpacity onPress={onPress} style={styles.styledButton}>
+      <Text style={[styles.title, color ? { color } : {}]}>{title}</Text>
+    </TouchableOpacity>
+  );
 }
-
-const Button: React.FC<ButtonProps> = ({ title, color, ...rest }) => (
-  <StyledButton color={color} {...rest}>
-    <ButtonText>{title}</ButtonText>
-  </StyledButton>
-);
-
-export default Button;
